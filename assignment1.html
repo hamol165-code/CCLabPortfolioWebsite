@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/addons/p5.sound.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8" />
+</head>
+<body>
+    <h1>Assignment 1</h1>
+      <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+    </nav>
+    <div id="sketch-container"></div>
+
+    <script>
+
+   function setup() {
+  createCanvas(400, 400);
+  angleMode(DEGREES);
+}
+
+function draw() {
+  background(116, 143, 107);
+
+push()
+  noStroke()
+  fill(174, 214, 161)
+  rect(1,0,400,40)
+pop()
+
+push()
+  noStroke()
+  fill(157, 191, 145)
+  rect(1,40,400,40)
+pop()
+  
+  
+//platform color
+  push()
+    noStroke();
+    fill(96,96,96);
+    rect(1,260,400,200);
+  pop()
+
+//yellow platform line
+  push()
+    noStroke();
+    rotate(11);
+    fill(255,222,0);
+    rect(2,290,500,20);
+  pop()
+  
+
+//color rectangle
+push();
+  noStroke()
+  rotate(11);
+  fill(192,192,192);
+  rect(10,70,500,200);
+pop()
+  
+//roof color
+push()
+  noStroke();
+  translate()
+  rotate(7.75);
+  fill(150,150,150);
+  rect(1,44,340,60);
+pop()
+
+//roof color pt.2
+push()
+  beginShape()
+  noStroke()
+  fill(150,150,150);
+  vertex(457,100);
+  vertex(325,150);
+  vertex(100,100);
+  vertex(20,100);
+  endShape();
+pop()
+  
+//window
+push();
+  rotate(-7)
+  fill(142,168,209)
+  ellipse(390,270,200,130,10)
+pop()
+  
+//window side 1
+push()
+  fill(142,168,209)
+  rotate(10)
+  square(60,150,60)
+pop()
+  
+//window side 2
+push()
+  fill(142,168,209)
+  rotate(10)
+  square(140,150,60)
+pop()
+
+//window side 3
+push()
+  fill(142,168,209)
+  rotate(10)
+  square(-20,150,60)
+pop()
+
+//door
+push()
+  fill(92,92,92)
+  rotate(10)
+  rect(250,170,50,100)
+pop()
+
+//Top Line Right
+beginShape()
+  vertex(2,50);
+  vertex(400,100);
+  endShape();
+
+//Top Line Left
+beginShape()
+  vertex(2,100);
+  vertex(320,150);
+  endShape();
+  
+//Top Line Across
+beginShape()
+  stroke(130);
+  strokeWeight(3);
+  vertex(400,120);
+  vertex(320,150);
+  endShape();
+  
+//First Line Going Down
+  beginShape()
+  vertex(300,220);
+  vertex(320,150);
+  endShape();
+  
+//Second Line Going Down
+  beginShape()
+  color(30,30,30);
+  vertex(300,220);
+  vertex(300,275);
+  endShape();
+  
+//Second Line Going Down
+  beginShape()
+  vertex(300,275);
+  vertex(325,336);
+  endShape();
+  
+//Bottom Line
+beginShape()
+  vertex(2,275);
+  vertex(400,350);
+  endShape();
+  
+//line across the subway train
+push()
+  beginShape()
+    strokeWeight(5)
+    vertex(200,300)
+    vertex(-700,130)
+  endShape()
+pop()
+  
+//purse
+beginShape();
+  vertex(150, 380); // bottom-left
+  vertex(250, 380); // bottom-right
+  vertex(230, 360); // top-right
+  vertex(170, 360); // top-left
+  endShape(CLOSE);
+
+  
+blendMode()
+  
+}
+
+    </script>
+
+    <p>The Lost and Found/Sense of Belonging Assignment 1 where my partner, Iana
+        described the location of a subway platform where she lost her white purse
+        in.
+    </p>
+</body>
+</html>

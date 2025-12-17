@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/addons/p5.sound.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8" />
+</head>
+<body>
+    <h1>Assignment 6</h1>
+      <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+    </nav>
+    <div id="sketch-container"></div>
+
+    <script>
+  
+      let screenTime = [6.97, 4.57, 6.37, 4.12, 6.17, 5.07, 6.70];
+let days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+let displayTimes = ["6h 58m", "4h 34m", "6h 22m","4h 7m", "6h 10m", "5h 4m", "6h 42m"];
+let maxHour = 8;
+let animTime = 0;
+
+function setup() {
+  createCanvas(500, 700);
+  rectMode(CENTER);
+  textAlign(CENTER, CENTER);
+}
+
+function draw() {
+  background(144,213,255);
+
+  push();
+  fill(30);
+  rect(width / 2, height / 2, 400, 650, 40);
+  pop();
+
+  // phone screen
+  push();
+  fill(237,232,208);
+  rect(width / 2, height / 2, 360, 600, 30);
+  pop();
+
+  push();
+  fill(255,165,0);
+  textSize(20);
+  text("Weekly Screen Time", width / 2, height / 2 - 310);
+  pop();
+
+  animTime = min(animTime + 0.02, 1);
+
+  let barWidth = 25;
+  let spacing = 15;
+  let baseT = height / 2 + 200;
+
+  for (let i = 0; i < screenTime.length; i++) {
+    let x = width / 2 - 3 * (barWidth + spacing) + i * (barWidth + spacing);
+    let barHeight = map(screenTime[i], 0, maxHour, 0, 380);
+    let currentHeight = barHeight * anim1(animTime);
+
+    push();
+    fill(0,20,168);
+    noStroke();
+    rect(x, baseT - currentHeight / 2, barWidth, currentHeight, 5);
+    pop();
+
+    //data display
+    push();
+    fill(127,0,255);
+    textSize(13);
+    text(displayTimes[i], x, baseT - currentHeight - 12);
+    pop();
+
+    push();
+    fill(247,83,148);
+    textSize(14);
+    text(days[i], x, baseT + 15);
+    pop();
+  }
+}
+
+function anim1(t) {
+  return 1 - pow(1 - t, 3);
+}
+    </script>
+
+    <p>For the data portrait, the personal data that I was tracking was the usage of my phone screen time. 
+        I have an app that tracks how much screen do I spend daily on my phone, which includes both the following days 
+        and the weekly total; the total amount I have spent from the listed days, it was 5 hours and 42 minutes.</p>
+</body>
+</html>

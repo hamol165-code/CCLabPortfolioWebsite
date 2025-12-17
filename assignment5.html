@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 1 Nerd</title>
+    <link rel=stylesheet href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+</head>
+<body>
+    <h1>Assignment 5</h1>
+      <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+    </nav>
+    <div id="sketch-container"></div>
+
+    <script>
+  
+          let s = 0;
+
+    function setup() {
+    createCanvas(800, 600);
+    noStroke();
+    }
+
+    function draw() {
+    background(20);
+    
+    let shape1 = 50;
+    let shape2 = 100;
+    let space = width / shape1;
+
+    s += 0.20;
+
+    for (let y = 0; y < shape2; y++) {
+        for (let x = 0; x < shape1; x++) {
+        // Positions of shapes
+        let posX = x * space + space / 2;
+        let posY = y * space + space / 2;
+        
+        //Area from center point
+        let d = dist(posX, posY, width/2, height/2);
+
+        // Motions
+        let size = 20 + 30 * sin(s + d * 0.05);
+
+        //Colors
+        if ((x + y) % 5 == 0) {
+            fill(255);
+        } else {
+            fill(20);
+        }
+
+        ellipse(posX, posY, size);
+        }
+    }
+    }
+
+    </script>
+
+    <P>An experimental optical illusion that I further explored with based
+        on a reference code I found online where I modify the code to depict the vision
+        I had in mind.
+    </P>
+</body>
+</html>

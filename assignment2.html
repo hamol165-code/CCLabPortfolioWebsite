@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 2?!?!</title>
+    <link rel=stylesheet href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+</head>
+<body>
+    <h1>Assignment 3</h1>
+      <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+    </nav>
+    <div id="sketch-container"></div>
+
+    <script>
+  
+   let stars = [];
+let forceNight = false;
+
+function setup() {
+  createCanvas(1500, 500);
+  textAlign(CENTER, CENTER);
+
+  // random areas for the stars
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: random(width),
+      y: random(height),
+      size: random(1, 7)
+    });
+  }
+}
+
+function draw() {
+  let h = hour();
+  let m = minute();
+  let s = second();
+
+  let isNight = (h >= 18 || h < 6) || forceNight;
+  
+  // background
+  if (isNight) {
+    background(0, 0, 66); // night
+  } else {
+    background(135, 206, 235); // day
+  }
+
+  // daytime
+  if (!isNight) {
+    let sunX = width / 2;
+    let sunY = height / 3;
+
+    push();
+    noStroke();
+    // glowing halo
+    for (let r = 120; r > 60; r -= 15) {
+      fill(255, 204, 0, map(r, 120, 60, 30, 120));
+      ellipse(sunX, sunY, r);
+    }
+    // sun
+    fill(255, 204, 0);
+    ellipse(sunX, sunY, 60);
+    pop();
+  }
+
+  // nightsky
+  else {
+    // stars
+    push();
+    noStroke();
+    for (let i = 0; i < stars.length; i++) {
+      let twinkle = random(150, 255) * sin((frameCount + i) * 0.05 + s);
+      fill(255, twinkle);
+      ellipse(stars[i].x, stars[i].y, stars[i].size);
+    }
+    pop();
+
+    // area of the moon
+    let moonX = width / 2;
+    let moonY = height / 3;
+    let moonSize = 100;
+
+    push();
+    noStroke();
+
+    // glowing halo
+    for (let r = moonSize + 40; r > moonSize; r -= 10) {
+      fill(255, 246, 220, map(r, moonSize + 40, moonSize, 10, 80));
+      ellipse(moonX, moonY, r);
+    }
+
+    // moon
+    fill(255, 246, 220);
+    ellipse(moonX, moonY, moonSize);
+
+    // moon phase based on minutes
+    let phase = map(m, 0, 59, -1, 1); 
+    let offset = phase * moonSize * 0.6;
+
+    // sky
+    fill(0, 0, 66); 
+    ellipse(moonX + offset, moonY, moonSize, moonSize);
+    pop();
+  }
+
+  // clock
+  let hr = nf(h, 2);
+  let minStr = nf(m, 2);
+  let secStr = nf(s, 2);
+
+  push();
+  fill(255, 246, 220);
+  textSize(50);
+  textFont('Georgia');
+  text(hr + " : " + minStr + " : " + secStr, width / 2, height / 2);
+  pop();
+
+  push();
+  fill(255);
+  textSize(14);
+  textAlign(LEFT, TOP);
+  pop();
+}
+
+function mousePressed() {
+  forceNight = !forceNight; // flip on/off
+}
+
+
+    </script>
+
+  <P>For this design, I wanted my clock to represent the daytime 
+    and the nightime setting, so after researching and watching tutorials, 
+    I was able to code a "daytime" setting mode from 6am to 6pm and a "nighttime" 
+    setting mode from 6 pm to 6 am. So during the daytime, it's a sky blue sunny 
+    sketch; for nightime, stars are shimmering randomly based on each second with 
+    the moon phase changing based on each minute</P>
+</body>
+</html>

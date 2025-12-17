@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/addons/p5.sound.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8" />
+</head>
+<body>
+    <h1>Assignment 2</h1>
+      <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+    </nav>
+    <div id="sketch-container"></div>
+
+    <script>
+  let minHead = 120, maxHead = 200;
+let minEyeSize = 15, maxEyeSize = 40;
+let minMouthW = 40, maxMouthW = 100;
+let minMouthH = 5, maxMouthH = 30;
+
+function setup() {
+  createCanvas(800, 400);
+  noLoop();
+}
+
+function draw() {
+  background(170, 126, 230);
+
+  let headSize = random(minHead, maxHead);
+  let eyeSize = random(minEyeSize, maxEyeSize);
+  let mouthW = random(minMouthW, maxMouthW);
+  let mouthH = random(minMouthH, maxMouthH);
+
+  let x = mouseX === 0 ? width / 2 : mouseX;
+  let y = mouseY === 0 ? height / 2 : mouseY;
+
+  let faceColor = color(
+    random(180, 255),
+    random(140, 220),
+    random(120, 200)
+  );
+
+  drawHead(x, y, headSize, eyeSize, mouthW, mouthH, faceColor);
+}
+
+function drawHead(x, y, headSize, eyeSize, mouthW, mouthH, faceColor) {
+
+  // head
+  fill(faceColor);
+  stroke(0);
+  strokeWeight(2);
+  rectMode(CENTER);
+  rect(x, y, headSize * 1.2, headSize, 20);
+
+  // eyes
+  noStroke();
+  fill(255);
+  ellipse(x - headSize / 4, y - headSize / 6, eyeSize);
+  ellipse(x + headSize / 4, y - headSize / 6, eyeSize);
+
+  // pupils
+  fill(0, 0, 255);
+  ellipse(x - headSize / 4, y - headSize / 6, eyeSize / 3);
+  ellipse(x + headSize / 4, y - headSize / 6, eyeSize / 3);
+
+  // mouth
+  fill(150, 50, 30);
+  ellipse(x, y + headSize / 5, mouthW, mouthH);
+}
+
+function mousePressed() {
+  redraw();
+}
+
+    </script>
+
+      <P>I was exploring shapes and colors, trying to figure out how can I generate random colors through coding tutorials and sketching out ideas that will 
+    form a face. I wanted my design to be a cute, simple yet funny one so after exploring around, I decided to make a rectangular "blob" and give it a 
+    "woah" expression.</P>
+</body>
+</html>
